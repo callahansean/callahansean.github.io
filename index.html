@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sean Callahan | Economics PhD Candidate</title>
-    <meta name="description" content="Sean Callahan is an economics PhD candidate at Colorado State University working on fiscal policy transmission through production networks, structural transformation, and industrial policy. On the academic job market, 2026-27.">
+    <meta name="description"
+        content="Sean Callahan is an economics PhD candidate at Colorado State University working on fiscal policy transmission through production networks, structural transformation, and industrial policy. On the academic job market, 2026-27.">
     <meta name="author" content="Sean Callahan">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sean Callahan | Economics PhD Candidate">
-    <meta property="og:description" content="Fiscal transmission in production networks, structural transformation, and industrial policy. On the academic job market, 2026-27.">
+    <meta property="og:description"
+        content="Fiscal transmission in production networks, structural transformation, and industrial policy. On the academic job market, 2026-27.">
     <meta property="og:image" content="https://callahansean.github.io/headshot.jpeg">
     <meta property="og:url" content="https://callahansean.github.io/">
     <meta name="twitter:card" content="summary_large_image">
@@ -18,25 +21,33 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+        rel="stylesheet">
 
     <style>
         :root {
-            --paper:  #f6f1e7;
-            --ink:    #241b14;
-            --muted:  #6f6154;
-            --amber:  #e9a83c;
+            --paper: #f6f1e7;
+            --ink: #241b14;
+            --muted: #6f6154;
+            --amber: #e9a83c;
             --persimmon: #d2502a;
-            --rule:   rgba(36, 27, 20, 0.16);
+            --rule: rgba(36, 27, 20, 0.16);
 
             --measure: 62ch;
             --gutter: clamp(1.25rem, 5vw, 5rem);
             --wrap: 1080px;
         }
 
-        *, *::before, *::after { box-sizing: border-box; }
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             margin: 0;
@@ -49,7 +60,10 @@
             text-rendering: optimizeLegibility;
         }
 
-        h1, h2, h3, .sans {
+        h1,
+        h2,
+        h3,
+        .sans {
             font-family: 'Archivo', system-ui, sans-serif;
             font-weight: 600;
             letter-spacing: -0.02em;
@@ -57,9 +71,13 @@
             margin: 0;
         }
 
-        p { margin: 0; }
+        p {
+            margin: 0;
+        }
 
-        a { color: inherit; }
+        a {
+            color: inherit;
+        }
 
         a:focus-visible,
         button:focus-visible {
@@ -116,7 +134,10 @@
             transition: color 0.25s ease, border-color 0.25s ease;
         }
 
-        .topbar nav a:hover { color: var(--ink); border-bottom-color: var(--persimmon); }
+        .topbar nav a:hover {
+            color: var(--ink);
+            border-bottom-color: var(--persimmon);
+        }
 
         /* ---------- Masthead ---------- */
 
@@ -151,7 +172,8 @@
 
         .status::before {
             content: '';
-            width: 9px; height: 9px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
             background: var(--persimmon);
             flex: none;
@@ -199,7 +221,9 @@
             transition: background 0.25s ease;
         }
 
-        .btn:hover { background: var(--persimmon); }
+        .btn:hover {
+            background: var(--persimmon);
+        }
 
         .plain-link {
             text-decoration: none;
@@ -208,7 +232,9 @@
             transition: border-color 0.25s ease;
         }
 
-        .plain-link:hover { border-bottom-color: var(--persimmon); }
+        .plain-link:hover {
+            border-bottom-color: var(--persimmon);
+        }
 
         /* ---------- Section scaffolding ---------- */
 
@@ -217,7 +243,9 @@
             scroll-margin-top: 3.5rem;
         }
 
-        .band + .band { border-top: 1px solid var(--rule); }
+        .band+.band {
+            border-top: 1px solid var(--rule);
+        }
 
         .band-amber {
             background: var(--amber);
@@ -230,10 +258,14 @@
             border-top: 1px solid var(--rule);
         }
 
-        .band-heading + .band-amber { border-top: none; }
+        .band-heading+.band-amber {
+            border-top: none;
+        }
 
         /* no hairline where a plain band meets the amber block */
-        .band-amber + .band { border-top: none; }
+        .band-amber+.band {
+            border-top: none;
+        }
 
         h2.section-title {
             font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem);
@@ -241,7 +273,7 @@
         }
 
         /* second heading inside the same band (e.g. Works in progress) */
-        .paper + h2.section-title {
+        .paper+h2.section-title {
             margin-top: clamp(3rem, 7vh, 4.5rem);
         }
 
@@ -255,14 +287,19 @@
             border-top: 1px solid var(--rule);
         }
 
-        .entry:last-child { border-bottom: 1px solid var(--rule); }
+        .entry:last-child {
+            border-bottom: 1px solid var(--rule);
+        }
 
         .entry h3 {
             font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
             font-weight: 600;
         }
 
-        .entry p { max-width: var(--measure); color: var(--ink); }
+        .entry p {
+            max-width: var(--measure);
+            color: var(--ink);
+        }
 
         /* ---------- Papers ---------- */
 
@@ -271,7 +308,7 @@
             grid-template-columns: minmax(0, 1fr);
             gap: clamp(1.5rem, 3vw, 2.25rem);
             align-items: start;
-            }
+        }
 
         /* Two-column version, for when the headline figure comes back:
         .jmp-layout {
@@ -303,9 +340,17 @@
             margin-top: 1.5rem;
         }
 
-        .band-amber .actions { margin-top: 1.25rem; }
-        .band-amber .plain-link { border-bottom-color: rgba(36, 27, 20, 0.35); }
-        .band-amber .plain-link:hover { border-bottom-color: var(--ink); }
+        .band-amber .actions {
+            margin-top: 1.25rem;
+        }
+
+        .band-amber .plain-link {
+            border-bottom-color: rgba(36, 27, 20, 0.35);
+        }
+
+        .band-amber .plain-link:hover {
+            border-bottom-color: var(--ink);
+        }
 
         /* Figure panel inside the amber band */
         figure.result {
@@ -354,7 +399,9 @@
 
         /* close each list of papers with a bottom rule */
         .paper:has(+ :not(.paper)),
-        .paper:last-child { border-bottom: 1px solid var(--rule); }
+        .paper:last-child {
+            border-bottom: 1px solid var(--rule);
+        }
 
         .paper h3 {
             font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
@@ -376,7 +423,8 @@
         /* ---------- Abstract toggles ---------- */
 
         details.abstract {
-            grid-column: 1 / -1;   /* span the full width of the .paper grid */
+            grid-column: 1 / -1;
+            /* span the full width of the .paper grid */
             margin-top: 0.5rem;
         }
 
@@ -395,9 +443,20 @@
             transition: color 0.25s ease, border-color 0.25s ease;
         }
 
-        details.abstract summary::-webkit-details-marker { display: none; }
-        details.abstract summary::after { content: '+'; font-weight: 600; }
-        details.abstract[open] summary::after { content: '\2212'; }  /* minus sign */
+        details.abstract summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.abstract summary::after {
+            content: '+';
+            font-weight: 600;
+        }
+
+        details.abstract[open] summary::after {
+            content: '\2212';
+        }
+
+        /* minus sign */
 
         details.abstract summary:hover {
             color: var(--ink);
@@ -415,10 +474,22 @@
         }
 
         /* darker label on the amber JMP band */
-        .band-amber details.abstract { margin-top: 0; }
-        .band-amber details.abstract p { max-width: 82ch; }
-        .band-amber details.abstract summary { color: var(--ink); border-bottom-color: rgba(36, 27, 20, 0.35); }
-        .band-amber details.abstract summary:hover { border-bottom-color: var(--ink); }
+        .band-amber details.abstract {
+            margin-top: 0;
+        }
+
+        .band-amber details.abstract p {
+            max-width: 82ch;
+        }
+
+        .band-amber details.abstract summary {
+            color: var(--ink);
+            border-bottom-color: rgba(36, 27, 20, 0.35);
+        }
+
+        .band-amber details.abstract summary:hover {
+            border-bottom-color: var(--ink);
+        }
 
         /* ---------- Teaching ---------- */
 
@@ -430,7 +501,9 @@
             border-top: 1px solid var(--rule);
         }
 
-        .course:last-child { border-bottom: 1px solid var(--rule); }
+        .course:last-child {
+            border-bottom: 1px solid var(--rule);
+        }
 
         .course .code {
             font-family: 'Archivo', system-ui, sans-serif;
@@ -452,7 +525,9 @@
             margin-bottom: 0.5rem;
         }
 
-        .course p { max-width: var(--measure); }
+        .course p {
+            max-width: var(--measure);
+        }
 
         .course .plain-link {
             display: inline-block;
@@ -477,7 +552,9 @@
             margin-bottom: 0.5rem;
         }
 
-        .details p { line-height: 1.55; }
+        .details p {
+            line-height: 1.55;
+        }
 
         footer {
             border-top: 1px solid var(--rule);
@@ -489,20 +566,37 @@
 
         /* ---------- Page-load reveal (single orchestrated moment) ---------- */
 
-        .reveal > * {
+        .reveal>* {
             opacity: 0;
             transform: translateY(14px);
             animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
         }
 
-        .reveal > *:nth-child(1) { animation-delay: 0.05s; }
-        .reveal > *:nth-child(2) { animation-delay: 0.13s; }
-        .reveal > *:nth-child(3) { animation-delay: 0.21s; }
-        .reveal > *:nth-child(4) { animation-delay: 0.29s; }
-        .reveal > *:nth-child(5) { animation-delay: 0.37s; }
+        .reveal>*:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .reveal>*:nth-child(2) {
+            animation-delay: 0.13s;
+        }
+
+        .reveal>*:nth-child(3) {
+            animation-delay: 0.21s;
+        }
+
+        .reveal>*:nth-child(4) {
+            animation-delay: 0.29s;
+        }
+
+        .reveal>*:nth-child(5) {
+            animation-delay: 0.37s;
+        }
 
         @keyframes rise {
-            to { opacity: 1; transform: translateY(0); }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ---------- Responsive ---------- */
@@ -525,22 +619,43 @@
                 grid-template-columns: 1fr;
             }
 
-            .entry { padding-block: 1.5rem; }
-            .course .code { color: var(--persimmon); }
-            .topbar .mark { display: none; }
-            .topbar .wrap { justify-content: flex-start; }
+            .entry {
+                padding-block: 1.5rem;
+            }
+
+            .course .code {
+                color: var(--persimmon);
+            }
+
+            .topbar .mark {
+                display: none;
+            }
+
+            .topbar .wrap {
+                justify-content: flex-start;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
                 animation: none !important;
                 transition: none !important;
             }
-            .reveal > * { opacity: 1; transform: none; }
+
+            .reveal>* {
+                opacity: 1;
+                transform: none;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <div class="topbar">
@@ -556,20 +671,22 @@
 
     <header class="masthead wrap" id="top">
         <div class="reveal">
-        <p class="status">On the job market, 2026&ndash;27</p>
-        <h1>Sean Callahan</h1>
-        <p class="role">Economics PhD candidate, Colorado State University</p>
-        <p class="lede">
-            My research investigates how the structure of an economy shapes what policy can do and
-            how policy can reshape that structure. I study how far fiscal shocks travel in production networks
-            and argue that where fiscal policy lands, not just how much is spent, matters for aggregate outcomes.
-            This dovetails with my modeling of how industrial policies, like Sweden's solidaristic wage policy, can
-            induce structural change while compressing wage inequality.
-        </p>
-        <p class="actions">
-            <a class="btn" href="Production_Networks__Transmission__and_Policy.pdf" target="_blank" rel="noopener">Read the job market paper</a>
-            <a class="plain-link" href="CallahanSean_CV.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a>
-        </p>
+            <p class="status">On the job market, 2026&ndash;27</p>
+            <h1>Sean Callahan</h1>
+            <p class="role">Economics PhD candidate, Colorado State University</p>
+            <p class="lede">
+                My research investigates how the structure of an economy shapes what policy can do and
+                how policy can reshape that structure. I study how far fiscal shocks travel in production networks
+                and argue that where fiscal policy lands, not just how much is spent, matters for aggregate outcomes.
+                This dovetails with my modeling of how industrial policies, like Sweden's solidaristic wage policy, can
+                induce structural change while compressing wage inequality.
+            </p>
+            <p class="actions">
+                <a class="btn" href="Production_Networks__Transmission__and_Policy.pdf" target="_blank"
+                    rel="noopener">Read the job market paper</a>
+                <a class="plain-link" href="CallahanSean_CV.pdf" target="_blank" rel="noopener">Curriculum vitae
+                    (PDF)</a>
+            </p>
         </div>
         <img src="headshot.jpeg" alt="Sean Callahan" class="portrait">
     </header>
@@ -583,15 +700,16 @@
     <section class="band band-amber">
         <div class="wrap">
             <div class="jmp-layout">
-            <div>
-                <p class="jmp-kicker">Job market paper</p>
-                <h2 class="jmp-title">Production Networks, Transmission, and Policy</h2>
-                <p class="jmp-meta">Sean Callahan, 2026</p>
-                <p class="actions">
-                    <a class="plain-link" href="Production_Networks__Transmission__and_Policy.pdf" target="_blank" rel="noopener">Download</a>
-                </p>
-            </div>
-            <!--
+                <div>
+                    <p class="jmp-kicker">Job market paper</p>
+                    <h2 class="jmp-title">Production Networks, Transmission, and Policy</h2>
+                    <p class="jmp-meta">Sean Callahan, 2026</p>
+                    <p class="actions">
+                        <a class="plain-link" href="Production_Networks__Transmission__and_Policy.pdf" target="_blank"
+                            rel="noopener">Download</a>
+                    </p>
+                </div>
+                <!--
             <figure class="result">
                 <!-
                 Swap the placeholder below for the real figure:
@@ -607,30 +725,30 @@
             </figure>
             -->
 
-            <details class="abstract">
-                <summary>Abstract</summary>
-                <p>How far do fiscal shocks travel through a production network? I answer
-                    this question for the euro area by applying the network granular instrumental
-                    variable (N-GIV) approach of Chodorow-Reich et al. (2026) to FIGARO inter-country
-                    input-output tables covering 1,178 country-sectors over the period
-                    2010&ndash;2019. The method identifies two reduced-form propagation parameters:
-                    the share of a shock transmitted upstream from customers to suppliers
-                    (the demand channel) and the share transmitted downstream from suppliers
-                    to customers (the supply channel). I develop a static production network
-                    model with monopolistic competition and constant returns, that predicts an
-                    asymmetric response: quantities respond to demand shocks only through the
-                    demand channel, while prices respond to cost shocks only through the supply
-                    channel. I then test the model empirically, confirming these results. Each link
-                    in the network passes on 41 percent of a demand shock to employment and
-                    32 percent to gross output, while 40 percent of a cost shock passes through
-                    to relative prices; the cross-channel parameters are statistically indistinguishable
-                    from zero. The implied propagation multipliers show that 17 percent
-                    of the employment response and 12 percent of the gross output response to
-                    government spending arise from network transmission beyond the sector where
-                    the spending lands first. Intuitively, sectors that are further away through
-                    the network see almost no effect from the shock, implying that the sectoral
-                    composition of fiscal policy matters for its aggregate effects.</p>
-            </details>
+                <details class="abstract">
+                    <summary>Abstract</summary>
+                    <p>How far do fiscal shocks travel through a production network? I answer
+                        this question for the euro area by applying the network granular instrumental
+                        variable (N-GIV) approach of Chodorow-Reich et al. (2026) to FIGARO inter-country
+                        input-output tables covering 1,178 country-sectors over the period
+                        2010&ndash;2019. The method identifies two reduced-form propagation parameters:
+                        the share of a shock transmitted upstream from customers to suppliers
+                        (the demand channel) and the share transmitted downstream from suppliers
+                        to customers (the supply channel). I develop a static production network
+                        model with monopolistic competition and constant returns, that predicts an
+                        asymmetric response: quantities respond to demand shocks only through the
+                        demand channel, while prices respond to cost shocks only through the supply
+                        channel. I then test the model empirically, confirming these results. Each link
+                        in the network passes on 41 percent of a demand shock to employment and
+                        32 percent to gross output, while 40 percent of a cost shock passes through
+                        to relative prices; the cross-channel parameters are statistically indistinguishable
+                        from zero. The implied propagation multipliers show that 17 percent
+                        of the employment response and 12 percent of the gross output response to
+                        government spending arise from network transmission beyond the sector where
+                        the spending lands first. Intuitively, sectors that are further away through
+                        the network see almost no effect from the shock, implying that the sectoral
+                        composition of fiscal policy matters for its aggregate effects.</p>
+                </details>
             </div>
         </div>
     </section>
@@ -640,27 +758,60 @@
             <h2 class="section-title" id="papers">Working papers</h2>
 
             <div class="paper">
-                <h3>Structural Change by Solidarity: A Model of the Rehn&ndash;Meidner Plan</h3>
+                <h3>Structural Change by Solidarity: A Vintage-Capital Model of the Rehn&ndash;Meidner Wage Policy</h3>
                 <p class="meta">Sean Callahan, 2026</p>
                 <details class="abstract">
                     <summary>Abstract</summary>
-                    <p>I develop a theoretical model of the <em>solidaristic wage policy</em> (SWP) at the core of Sweden's
-                       Rehn&ndash;Meidner Plan, which used centralized bargaining to set equal pay for equal work independent of
-                       firm profitability. In a two-firm economy where each firm operates its own distribution of capital vintages,
-                       capacity utilization is determined by which vintages are profitable to run at the prevailing wage.
-                       The SWP lowers the capacity utilization of the low-productivity firm, while raising
-                       utilization for the high-productivity firm. The policy compresses wages, squeezes profits at the
-                       laggard firm while generating excess profits for the leader, and raises aggregate productivity through
-                       technological upgrading or exit.</p>
+                    <p>I develop a theoretical model of the solidaristic wage policy at the core of Sweden's
+                        Rehn&ndash;Meidner Model,
+                        which used centralized bargaining to set equal pay for equal work independent of firm
+                        profitability.
+                        In a two-firm economy where each firm operates its own distribution of capital vintages,
+                        capacity utilization
+                        is determined by which vintages are profitable to run at the prevailing wage. Under free
+                        competition,
+                        firm-specific wage structures allow low-productivity capital to survive and drag down aggregate
+                        productivity.
+                        By setting a common wage, the solidaristic wage policy selects an equilibrium that lowers the
+                        capacity
+                        utilization of the low-productivity firm and raises utilization for the high-productivity firm.
+                        The policy compresses wages, squeezes profits at the laggard firm while generating excess
+                        profits
+                        for the leader and induces technological upgrading or exit.</p>
                 </details>
             </div>
 
             <div class="paper">
-                <h3>The Rehn&ndash;Meidner Plan: An Experiment in Social Developmentalism</h3>
+                <h3>The Rehn&ndash;Meidner Plan: Toward a Nordic Developmentalism</h3>
                 <p class="meta">Sean Callahan, 2026</p>
                 <details class="abstract">
                     <summary>Abstract</summary>
-                    <p>Coming soon.</p>
+                    <p>The Nordic economies are typically studied through the lens of the welfare state. This paper
+                        argues
+                        that they also pursued a distinct strategy of structural transformation. Building on the
+                        Rehn-Meidner
+                        (RM) model applied in postwar Sweden, I characterize a Nordic developmentalism in which
+                        solidaristic wage policy,
+                        active labor market policy, and restrictive fiscal policy operate as a complementary policy
+                        package that drove
+                        structural change, while maintaining international competitiveness. Wage compression put
+                        pressure on less productive
+                        firms while generating excess profits for more productive ones, and labor market policy
+                        facilitated the reallocation
+                        of workers toward the latter. Situating the RM model within the broader literature on
+                        developmentalism, I argue
+                        that it constitutes a distinct variety, one that considers equality as an instrument for
+                        structural change and
+                        ensures, through active labor market policy and the welfare state, that displaced workers are
+                        not abandoned.
+                        I contrast Swedish development with that of the United States, where decentralized wage
+                        bargaining supported
+                        a different but successful path of development, one that achieved growth with considerably
+                        greater inequality.
+                        I then discuss the internal contradictions of the RM model, conflict over the excess profits it
+                        generated, that
+                        made it vulnerable to collapse.
+                    </p>
                 </details>
             </div>
 
@@ -741,18 +892,19 @@
         <div class="wrap">
             <h2 class="section-title">Contact</h2>
             <div class="details">
-                    <div>
-                        <h3>Email</h3>
-                        <p><a class="plain-link" href="mailto:sean.callahan@colostate.edu">sean.callahan@colostate.edu</a></p>
-                    </div>
-                    <div>
-                        <h3>Office</h3>
-                        <p>Social Sciences Hall C-3916B<br>Department of Economics<br>Colorado State University</p>
-                    </div>
-                    <div>
-                        <h3>Location</h3>
-                        <p>Fort Collins, Colorado<br>United States</p>
-                    </div>
+                <div>
+                    <h3>Email</h3>
+                    <p><a class="plain-link" href="mailto:sean.callahan@colostate.edu">sean.callahan@colostate.edu</a>
+                    </p>
+                </div>
+                <div>
+                    <h3>Office</h3>
+                    <p>Social Sciences Hall C-3916B<br>Department of Economics<br>Colorado State University</p>
+                </div>
+                <div>
+                    <h3>Location</h3>
+                    <p>Fort Collins, Colorado<br>United States</p>
+                </div>
             </div>
         </div>
     </section>
@@ -764,4 +916,5 @@
     </footer>
 
 </body>
+
 </html>
