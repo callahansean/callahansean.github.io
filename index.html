@@ -22,636 +22,209 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"
         rel="stylesheet">
 
     <style>
         :root {
-            --paper: #f6f1e7;
-            --ink: #241b14;
-            --muted: #6f6154;
-            --amber: #e9a83c;
-            --persimmon: #d2502a;
-            --rule: rgba(36, 27, 20, 0.16);
+            /* palette */
+            --ochre: #de9a26;
+            --falu: #b23a2f;
+            --fjord: #2f66a0;
+            --baltic: #17304f;
+            --birch: #fbfaf6;
+            --muted: #48607a;
+            --rule: rgba(23, 48, 79, 0.22);
 
-            --measure: 62ch;
+            --sans: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+            --serif: 'Source Serif 4', Georgia, serif;
+            /* clear glass: one recipe for every panel; each panel only sets its --tint */
+            --tint: rgba(255, 255, 255, 0.4);
+            --glass-edge:
+                inset 0 1px 1px rgba(255, 255, 255, 0.95),
+                inset 1px 0 1px rgba(255, 255, 255, 0.5),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+                0 1px 2px rgba(23, 48, 79, 0.08),
+                0 18px 40px -20px rgba(23, 48, 79, 0.28);
+            --round: clamp(24px, 3vw, 36px);
+
+            --measure: 64ch;
             --gutter: clamp(1.25rem, 5vw, 5rem);
-            --wrap: 1080px;
+            --wrap: 1240px;
         }
 
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             margin: 0;
-            background: var(--paper);
-            color: var(--ink);
-            font-family: 'Source Serif 4', Georgia, serif;
+            background: var(--birch);
+            color: var(--baltic);
+            font-family: var(--serif);
             font-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
-            line-height: 1.68;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
+            overflow-x: clip;
         }
+        h1, h2, h3 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin: 0; text-wrap: balance; }
+        p, figure, ul { margin: 0; padding: 0; }
+        a { color: inherit; }
 
-        h1,
-        h2,
-        h3,
-        .sans {
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            line-height: 1.12;
-            margin: 0;
+        /* a quiet wash of the three colors, so the glass has something behind it */
+        body::before {
+            content: '';
+            position: fixed;
+            z-index: -1;
+            inset: 0;
+            background:
+                radial-gradient(50vmax 44vmax at 100% 0%, rgba(47, 102, 160, 0.2), transparent 70%),
+                radial-gradient(46vmax 40vmax at 0% 62%, rgba(222, 154, 38, 0.17), transparent 70%),
+                radial-gradient(44vmax 40vmax at 100% 100%, rgba(178, 58, 47, 0.1), transparent 70%),
+                var(--birch);
         }
-
-        p {
-            margin: 0;
+        .topbar nav, .jmp > .wrap, .paper, #teaching > .wrap, #contact > .wrap {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 45%), var(--tint);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            backdrop-filter: blur(14px) saturate(150%);
+            box-shadow: var(--glass-edge);
+            border-radius: var(--round);
         }
-
-        a {
-            color: inherit;
-        }
-
-        a:focus-visible,
-        button:focus-visible {
-            outline: 2px solid var(--persimmon);
-            outline-offset: 3px;
-        }
-
-        .wrap {
-            max-width: var(--wrap);
-            margin-inline: auto;
-            padding-inline: var(--gutter);
-        }
+        html { scroll-padding-top: 1rem; }
+        a:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+        .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 
         /* ---------- Navigation ---------- */
-
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: color-mix(in srgb, var(--paper) 88%, transparent);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .topbar .wrap {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 1.5rem;
-            padding-block: 0.9rem;
-        }
-
-        .topbar .mark {
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-weight: 700;
-            font-size: 0.95rem;
-            letter-spacing: -0.01em;
-            text-decoration: none;
-        }
-
-        .topbar nav {
-            display: flex;
-            gap: clamp(0.9rem, 2.5vw, 2rem);
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .topbar nav a {
-            text-decoration: none;
-            color: var(--muted);
-            padding-bottom: 2px;
-            border-bottom: 1.5px solid transparent;
-            transition: color 0.25s ease, border-color 0.25s ease;
-        }
-
-        .topbar nav a:hover {
-            color: var(--ink);
-            border-bottom-color: var(--persimmon);
-        }
+        .topbar { position: sticky; top: 0.75rem; z-index: 10; font-family: var(--sans); font-weight: 600; pointer-events: none; }
+        .topbar .wrap { display: flex; justify-content: flex-end; padding-block: 1.1rem 0; }
+        .topbar .mark { display: none; }
+        .topbar nav { display: flex; padding: 0.3rem; border-radius: 999px; pointer-events: auto; }
+        .topbar nav a { text-decoration: none; padding: 0.5rem 1.1rem; border-radius: 999px; transition: background 0.2s ease; }
+        .topbar nav a:hover { background: rgba(255, 255, 255, 0.75); }
 
         /* ---------- Masthead ---------- */
+        .masthead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: 0 clamp(2rem, 5vh, 3rem); }
+        .masthead h1 { font-size: clamp(3.1rem, 8.4vw, 6.4rem); letter-spacing: -0.05em; line-height: 0.95; margin-left: -0.04em; }
+        .role { font-family: var(--sans); font-weight: 500; font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem); margin-top: 1rem; }
+        .lede { max-width: 80ch; margin-top: 1.1rem; }
+        .portrait { display: block; width: clamp(150px, 17vw, 220px); aspect-ratio: 4 / 5; object-fit: cover; object-position: center 22%; border-radius: var(--round); border: 6px solid rgba(255, 255, 255, 0.6); box-shadow: var(--glass-edge); }
+        .status { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--sans); font-weight: 500; font-size: 0.95rem; color: var(--falu); margin-bottom: 1.25rem; }
+        .status::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.5rem; font-family: var(--sans); font-weight: 600; }
+        .btn { background: var(--baltic); color: #fff; text-decoration: none; padding: 0.8rem 1.5rem; border-radius: 999px; transition: background 0.2s ease; }
+        .btn:hover { background: var(--fjord); }
+        .plain-link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.28em; }
+        .plain-link:hover { text-decoration-thickness: 3px; }
 
-        .masthead {
-            padding-block: clamp(3.5rem, 11vh, 8rem) clamp(3rem, 9vh, 6rem);
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: clamp(1.5rem, 5vw, 4rem);
-            align-items: start;
-        }
+        /* ---------- Panels share the page's column ---------- */
+        .jmp > .wrap, #teaching > .wrap, #contact > .wrap { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--wrap) - 2 * var(--gutter)); padding: clamp(1.25rem, 3.5vw, 2.75rem); }
 
-        .portrait {
-            width: clamp(150px, 18vw, 215px);
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            object-position: center 22%;
-            border: 1px solid var(--ink);
-            display: block;
-            box-shadow: 8px 8px 0 var(--amber);
-        }
+        /* ---------- Bands ---------- */
+        #research { padding-top: clamp(0.5rem, 2vh, 1.5rem); }
+        .band { padding-top: clamp(2.5rem, 6vh, 4rem); scroll-margin-top: 2.5rem; }
+        .section-title { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); margin-bottom: clamp(1.75rem, 4vh, 2.75rem); }
 
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--persimmon);
-            margin-bottom: 1.75rem;
-        }
+        /* ochre-tinted glass: job market paper */
+        .jmp > .wrap { --tint: rgba(222, 154, 38, 0.24); }
+        .jmp-kicker, .jmp-meta { font-family: var(--sans); font-weight: 600; }
+        .jmp-title { font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.9rem); letter-spacing: -0.045em; line-height: 0.98; margin-top: 0.6rem; }
+        .jmp-meta { margin-top: 1.25rem; }
+        .jmp .actions { margin-top: 0.75rem; }
+        .jmp details.abstract p { max-width: 80ch; }
 
-        .status::before {
+        /* abstracts */
+        details.abstract { margin-top: 1rem; }
+        details.abstract summary { display: inline-flex; gap: 0.5rem; cursor: pointer; list-style: none; font-family: var(--sans); font-weight: 600; padding: 0.45rem 1rem; border-radius: 999px; background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 1px 1px #fff, 0 1px 3px rgba(23, 48, 79, 0.16); }
+        details.abstract summary:hover { background: #fff; }
+        details.abstract summary::-webkit-details-marker { display: none; }
+        details.abstract summary::after { content: '+'; }
+        details.abstract[open] summary::after { content: '\2212'; }
+        details.abstract p { margin-top: 1.1rem; max-width: var(--measure); }
+
+        /* clear glass: working papers */
+        .paper { padding: clamp(1.25rem, 2.4vw, 1.75rem); }
+        .paper + .paper { margin-top: 1rem; }
+        .paper h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); }
+        .paper .meta, .course .meta { font-family: var(--sans); color: var(--muted); margin-top: 0.5rem; }
+        .paper + .section-title { margin-top: 2.5rem; }
+        .note { color: var(--muted); padding-top: 1.2rem; }
+
+        .wage { font-family: var(--sans); max-width: 640px; padding-top: 1.5rem; }
+
+        /* Abstract and Diagram buttons share a row; whichever is open unfolds below it */
+        .toggles { position: relative; margin-top: 1rem; padding-top: 2.8rem; }
+        .toggles details.abstract { margin: 0; }
+        .toggles .wage p { max-width: none; margin-top: 0; }
+        .toggles .wage .move { margin-top: 0.6rem; }
+        .toggles summary { position: absolute; top: 0; left: 0; }
+        .toggles .diagram summary { left: 8.25rem; }
+        .wage-plot { position: relative; height: clamp(280px, 30vw, 360px); border-bottom: 3px solid var(--baltic); }
+        .wage-plot ul { list-style: none; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; height: 100%; align-items: end; }
+        .wage-plot li { position: relative; height: calc(var(--v) * 1%); background: var(--falu); }
+        .wage-plot li.low { background: var(--ochre); }
+        .wage-plot li.high i { position: absolute; inset: 0 0 auto; height: calc((var(--v) - 56) / var(--v) * 100%); background: var(--fjord); }
+        .wage-plot p { position: absolute; font-weight: 600; line-height: 1.2; }
+        .wage-plot .line { left: 0; right: 0; bottom: 56%; border-bottom: 3px solid var(--baltic); padding-bottom: 0.35rem; }
+        .wage-plot .line span { display: block; max-width: 36%; }
+        .wage-plot .note-high { right: 39%; bottom: 80%; color: var(--fjord); }
+        .move { display: grid; grid-template-columns: 1fr minmax(5rem, 1.1fr) 1fr; align-items: start; gap: 1rem; margin-top: 0.6rem; line-height: 1.25; font-size: 0.95rem; }
+        .move span:last-child { text-align: right; }
+        .move b { text-align: center; }
+        .move b::after { content: ''; display: block; height: 12px; margin-top: 0.3rem; background: var(--baltic); clip-path: polygon(0 5px, calc(100% - 11px) 5px, calc(100% - 11px) 0, 100% 6px, calc(100% - 11px) 12px, calc(100% - 11px) 7px, 0 7px); }
+        .wage figcaption { margin-top: 1rem; font-size: 0.95rem; line-height: 1.45; color: var(--muted); max-width: 56ch; }
+
+        /* red-tinted glass: teaching */
+        #teaching > .wrap { --tint: rgba(178, 58, 47, 0.13); }
+        .course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 0.4rem clamp(1.5rem, 4vw, 3rem); padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+        .course:last-child { padding-bottom: 0; }
+        .course .code { font-family: var(--sans); font-weight: 700; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); letter-spacing: -0.025em; line-height: 1.1; }
+        .course h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); }
+        .course p + p, .course .plain-link { margin-top: 0.4rem; }
+        .course .plain-link { display: inline-block; font-family: var(--sans); font-weight: 600; }
+
+        /* blue-tinted glass: contact */
+        #contact > .wrap { --tint: rgba(47, 102, 160, 0.17); }
+        .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 2rem; }
+        .details h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+        footer { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); padding-block: 2rem; }
+
+        /* ---------- Click animation: the pill gives a little, light spreads from the click ---------- */
+        .btn, .topbar nav a, details.abstract summary { position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+        .toggles details.abstract summary { position: absolute; }
+        .btn::before, .topbar nav a::before, details.abstract summary::before {
             content: '';
-            width: 9px;
-            height: 9px;
+            position: absolute;
+            left: var(--x, 50%);
+            top: var(--y, 50%);
+            width: 16rem;
+            height: 16rem;
+            margin: -8rem 0 0 -8rem;
             border-radius: 50%;
-            background: var(--persimmon);
-            flex: none;
-        }
-
-        .masthead h1 {
-            font-size: clamp(3rem, 11vw, 6.5rem);
-            font-weight: 700;
-            letter-spacing: -0.045em;
-            margin-bottom: 1.25rem;
-        }
-
-        .role {
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
-            font-weight: 500;
-            color: var(--muted);
-            max-width: 30ch;
-        }
-
-        .lede {
-            max-width: var(--measure);
-            margin-top: 2.25rem;
-            font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
-            line-height: 1.6;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem 1.5rem;
-            align-items: center;
-            margin-top: 2.5rem;
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.7rem 1.4rem;
-            background: var(--ink);
-            color: var(--paper);
-            text-decoration: none;
-            transition: background 0.25s ease;
-        }
-
-        .btn:hover {
-            background: var(--persimmon);
-        }
-
-        .plain-link {
-            text-decoration: none;
-            border-bottom: 1.5px solid var(--rule);
-            padding-bottom: 2px;
-            transition: border-color 0.25s ease;
-        }
-
-        .plain-link:hover {
-            border-bottom-color: var(--persimmon);
-        }
-
-        /* ---------- Section scaffolding ---------- */
-
-        .band {
-            padding-block: clamp(3.5rem, 9vh, 6.5rem);
-            scroll-margin-top: 3.5rem;
-        }
-
-        .band+.band {
-            border-top: 1px solid var(--rule);
-        }
-
-        .band-amber {
-            background: var(--amber);
-            border-top: none;
-        }
-
-        /* heading-only band that introduces the amber block */
-        .band-heading {
-            padding-block: clamp(2.5rem, 6vh, 4rem) 0;
-            border-top: 1px solid var(--rule);
-        }
-
-        .band-heading+.band-amber {
-            border-top: none;
-        }
-
-        /* no hairline where a plain band meets the amber block */
-        .band-amber+.band {
-            border-top: none;
-        }
-
-        h2.section-title {
-            font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem);
-            margin-bottom: clamp(2rem, 4vh, 3rem);
-        }
-
-        /* second heading inside the same band (e.g. Works in progress) */
-        .paper+h2.section-title {
-            margin-top: clamp(3rem, 7vh, 4.5rem);
-        }
-
-        /* ---------- Research ---------- */
-
-        .entry {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-            gap: clamp(0.75rem, 4vw, 3rem);
-            padding-block: 2rem;
-            border-top: 1px solid var(--rule);
-        }
-
-        .entry:last-child {
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .entry h3 {
-            font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
-            font-weight: 600;
-        }
-
-        .entry p {
-            max-width: var(--measure);
-            color: var(--ink);
-        }
-
-        /* ---------- Papers ---------- */
-
-        .jmp-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: clamp(1.5rem, 3vw, 2.25rem);
-            align-items: start;
-        }
-
-        /* Two-column version, for when the headline figure comes back:
-        .jmp-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-            gap: clamp(2rem, 5vw, 4rem);
-            align-items: start;
-        }
-        */
-
-        .jmp-kicker {
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .jmp-title {
-            font-size: clamp(1.9rem, 1.4rem + 3vw, 3.4rem);
-            font-weight: 700;
-            letter-spacing: -0.035em;
-            /*max-width: 18ch;*/
-        }
-
-        .jmp-meta {
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.95rem;
-            font-weight: 500;
-            margin-top: 1.5rem;
-        }
-
-        .band-amber .actions {
-            margin-top: 1.25rem;
-        }
-
-        .band-amber .plain-link {
-            border-bottom-color: rgba(36, 27, 20, 0.35);
-        }
-
-        .band-amber .plain-link:hover {
-            border-bottom-color: var(--ink);
-        }
-
-        /* Figure panel inside the amber band */
-        figure.result {
-            margin: 0;
-        }
-
-        figure.result img,
-        .figure-placeholder {
-            display: block;
-            width: 100%;
-            background: var(--paper);
-            padding: clamp(0.75rem, 2vw, 1.25rem);
-        }
-
-        /* Placeholder — delete this rule once a real figure is in place */
-        .figure-placeholder {
-            aspect-ratio: 4 / 3;
-            display: grid;
-            place-content: center;
-            text-align: center;
-            gap: 0.4rem;
-            outline: 1.5px dashed rgba(36, 27, 20, 0.28);
-            outline-offset: -0.75rem;
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-        figure.result figcaption {
-            margin-top: 0.9rem;
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.85rem;
-            line-height: 1.45;
-            color: color-mix(in srgb, var(--ink) 72%, var(--amber));
-            max-width: 46ch;
-        }
-
-        .paper {
-            display: grid;
-            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-            gap: 0.4rem clamp(1rem, 4vw, 3rem);
-            align-items: baseline;
-            padding-block: 1.5rem;
-            border-top: 1px solid var(--rule);
-        }
-
-        /* close each list of papers with a bottom rule */
-        .paper:has(+ :not(.paper)),
-        .paper:last-child {
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .paper h3 {
-            font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
-            font-weight: 600;
-        }
-
-        .paper .meta {
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
-
-        .note {
-            margin-top: 1.75rem;
-            color: var(--muted);
-            max-width: var(--measure);
-        }
-
-        /* ---------- Abstract toggles ---------- */
-
-        details.abstract {
-            grid-column: 1 / -1;
-            /* span the full width of the .paper grid */
-            margin-top: 0.5rem;
-        }
-
-        details.abstract summary {
-            list-style: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--muted);
-            padding-bottom: 2px;
-            border-bottom: 1.5px solid var(--rule);
-            transition: color 0.25s ease, border-color 0.25s ease;
-        }
-
-        details.abstract summary::-webkit-details-marker {
-            display: none;
-        }
-
-        details.abstract summary::after {
-            content: '+';
-            font-weight: 600;
-        }
-
-        details.abstract[open] summary::after {
-            content: '\2212';
-        }
-
-        /* minus sign */
-
-        details.abstract summary:hover {
-            color: var(--ink);
-            border-bottom-color: var(--persimmon);
-        }
-
-        details.abstract summary:focus-visible {
-            outline: 2px solid var(--persimmon);
-            outline-offset: 3px;
-        }
-
-        details.abstract p {
-            margin-top: 1rem;
-            max-width: var(--measure);
-        }
-
-        /* darker label on the amber JMP band */
-        .band-amber details.abstract {
-            margin-top: 0;
-        }
-
-        .band-amber details.abstract p {
-            max-width: 82ch;
-        }
-
-        .band-amber details.abstract summary {
-            color: var(--ink);
-            border-bottom-color: rgba(36, 27, 20, 0.35);
-        }
-
-        .band-amber details.abstract summary:hover {
-            border-bottom-color: var(--ink);
-        }
-
-        /* ---------- Teaching ---------- */
-
-        .course {
-            display: grid;
-            grid-template-columns: 6.5rem minmax(0, 1fr);
-            gap: 0.35rem clamp(1rem, 3vw, 2.5rem);
-            padding-block: 1.6rem;
-            border-top: 1px solid var(--rule);
-        }
-
-        .course:last-child {
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .course .code {
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--persimmon);
-            letter-spacing: -0.01em;
-        }
-
-        .course h3 {
-            font-size: clamp(1.05rem, 1rem + 0.35vw, 1.2rem);
-            margin-bottom: 0.35rem;
-        }
-
-        .course .meta {
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.9rem;
-            color: var(--muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .course p {
-            max-width: var(--measure);
-        }
-
-        .course .plain-link {
-            display: inline-block;
-            margin-top: 0.75rem;
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* ---------- Contact ---------- */
-
-        .details {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 2rem;
-        }
-
-        .details h3 {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .details p {
-            line-height: 1.55;
-        }
-
-        footer {
-            border-top: 1px solid var(--rule);
-            padding-block: 2rem;
-            font-family: 'Archivo', system-ui, sans-serif;
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-        /* ---------- Page-load reveal (single orchestrated moment) ---------- */
-
-        .reveal>* {
+            background: radial-gradient(circle, rgba(47, 102, 160, 0.4), rgba(47, 102, 160, 0.12) 55%, transparent 70%);
             opacity: 0;
-            transform: translateY(14px);
-            animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            pointer-events: none;
         }
+        .btn::before { background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15) 55%, transparent 70%); }
 
-        .reveal>*:nth-child(1) {
-            animation-delay: 0.05s;
+        /* what a pill opens settles into place */
+        details.abstract[open] > :not(summary) { animation: unfold 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+        @keyframes unfold { from { opacity: 0; transform: translateY(-10px); } }
+
+        /* ---------- Smaller screens ---------- */
+        @media (max-width: 860px) {
+            .wage-plot { height: 300px; }
         }
-
-        .reveal>*:nth-child(2) {
-            animation-delay: 0.13s;
+        @media (max-width: 620px) {
+            .masthead { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.25rem; }
+            .who { order: -1; }
+            .portrait { width: 112px; border-width: 4px; }
+            .course { grid-template-columns: minmax(0, 1fr); }
+            .wage-plot p { font-size: 0.9rem; }
         }
-
-        .reveal>*:nth-child(3) {
-            animation-delay: 0.21s;
+        @media (prefers-reduced-transparency: reduce) {
+            :root { --tint: #fff; }
         }
-
-        .reveal>*:nth-child(4) {
-            animation-delay: 0.29s;
-        }
-
-        .reveal>*:nth-child(5) {
-            animation-delay: 0.37s;
-        }
-
-        @keyframes rise {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ---------- Responsive ---------- */
-
-        @media (max-width: 720px) {
-            .masthead {
-                grid-template-columns: 1fr;
-                gap: 2.25rem;
-            }
-
-            .masthead .portrait {
-                width: 135px;
-                order: -1;
-            }
-
-            .entry,
-            .paper,
-            .course,
-            .jmp-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .entry {
-                padding-block: 1.5rem;
-            }
-
-            .course .code {
-                color: var(--persimmon);
-            }
-
-            .topbar .mark {
-                display: none;
-            }
-
-            .topbar .wrap {
-                justify-content: flex-start;
-            }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-
-            .reveal>* {
-                opacity: 1;
-                transform: none;
-            }
+            html { scroll-behavior: auto; }
+            * { transition: none !important; animation: none !important; }
         }
     </style>
 </head>
@@ -670,7 +243,7 @@
     </div>
 
     <header class="masthead wrap" id="top">
-        <div class="reveal">
+        <div>
             <p class="status">On the job market, 2026&ndash;27</p>
             <h1>Sean Callahan</h1>
             <p class="role">Economics PhD candidate, Colorado State University</p>
@@ -688,16 +261,12 @@
                     (PDF)</a>
             </p>
         </div>
-        <img src="headshot.jpeg" alt="Sean Callahan" class="portrait">
+        <div class="who">
+            <img src="headshot.jpeg" alt="Sean Callahan" class="portrait">
+        </div>
     </header>
 
-    <section class="band band-heading" id="research">
-        <div class="wrap">
-            <h2 class="section-title">Research</h2>
-        </div>
-    </section>
-
-    <section class="band band-amber">
+    <section class="band jmp" id="research">
         <div class="wrap">
             <div class="jmp-layout">
                 <div>
@@ -753,13 +322,14 @@
         </div>
     </section>
 
-    <section class="band">
+    <section class="band papers">
         <div class="wrap">
             <h2 class="section-title" id="papers">Working papers</h2>
 
             <div class="paper">
                 <h3>Structural Change by Solidarity: A Vintage-Capital Model of the Rehn&ndash;Meidner Wage Policy</h3>
                 <p class="meta">Sean Callahan, 2026</p>
+                <div class="toggles">
                 <details class="abstract">
                     <summary>Abstract</summary>
                     <p>I develop a theoretical model of the solidaristic wage policy at the core of Sweden's
@@ -779,6 +349,21 @@
                         profits
                         for the leader and induces technological upgrading or exit.</p>
                 </details>
+                <details class="abstract diagram">
+                    <summary>Diagram</summary>
+                    <figure class="wage">
+                <div class="wage-plot" role="img"
+                    aria-label="Stylized diagram. Eight firms ordered by productivity face one common wage. Three firms fall short of it. Five exceed it and earn excess profits.">
+                    <ul><li class="low" style="--v:30"><i></i></li><li class="low" style="--v:38"><i></i></li><li class="low" style="--v:47"><i></i></li><li class="high" style="--v:60"><i></i></li><li class="high" style="--v:68"><i></i></li><li class="high" style="--v:77"><i></i></li><li class="high" style="--v:87"><i></i></li><li class="high" style="--v:98"><i></i></li></ul>
+                    <p class="line"><span>One wage for equal work</span></p>
+                    <p class="note-high">Excess profits</p>
+                </div>
+                <p class="move"><span>Less productive firms: upgrade or exit</span><b>Workers move</b><span>More productive firms: room to expand</span></p>
+                <figcaption>Solidaristic wage policy, stylized. A common wage squeezes the least productive firms and leaves excess profits
+                    with the leaders, so labor moves toward them.</figcaption>
+            </figure>
+                </details>
+                </div>
             </div>
 
             <div class="paper">
@@ -914,6 +499,30 @@
             <p>&copy; 2026 Sean Callahan</p>
         </div>
     </footer>
+
+
+    <script>
+        /* Click animation for the rounded buttons */
+        {
+            const calm = matchMedia('(prefers-reduced-motion: reduce)');
+            document.addEventListener('click', (e) => {
+                const pill = e.target.closest('.btn, .topbar nav a, details.abstract summary');
+                if (!pill || calm.matches || !pill.animate) return;
+                const box = pill.getBoundingClientRect();
+                const byKeyboard = e.detail === 0;
+                pill.style.setProperty('--x', (byKeyboard ? box.width / 2 : e.clientX - box.left) + 'px');
+                pill.style.setProperty('--y', (byKeyboard ? box.height / 2 : e.clientY - box.top) + 'px');
+                pill.animate(
+                    [{ transform: 'scale(1)' }, { transform: 'scale(0.94)', offset: 0.3 }, { transform: 'scale(1.02)', offset: 0.7 }, { transform: 'scale(1)' }],
+                    { duration: 420, easing: 'ease-out' }
+                );
+                pill.animate(
+                    [{ transform: 'scale(0.1)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }],
+                    { duration: 600, easing: 'ease-out', pseudoElement: '::before' }
+                );
+            });
+        }
+    </script>
 
 </body>
 
